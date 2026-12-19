@@ -43,6 +43,12 @@ function announce(text) {
   if (status) status.textContent = text;
 }
 
+/** The tab's title follows the sortie, so several open tabs read apart. */
+function syncTitle() {
+  const sortie = world.sortie;
+  document.title = sortie ? `SQUALL LINE · ${sortie.code}` : 'SQUALL LINE';
+}
+
 function board() {
   return buildBoard(world.progress);
 }
@@ -57,6 +63,7 @@ function startSortie(index) {
   const rows = board();
   const row = rows[Math.max(0, Math.min(rows.length - 1, index))];
   world.startSortie(row.id);
+  syncTitle();
   screen = 'brief';
   announce(`${row.code}. ${world.sortie.brief}`);
 }
