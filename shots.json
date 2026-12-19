@@ -1,0 +1,26 @@
+[
+  {
+    "name": "1-cover.jpg",
+    "query": "?shot=cover",
+    "eye": 768,
+    "scene": "SORTIE 09 · LAST LIGHT · ON RAILS · BINGO · RWY 27"
+  },
+  {
+    "name": "2-cockpit.jpg",
+    "query": "?shot=cockpit",
+    "eye": 384,
+    "scene": "SORTIE 04 · MEDEVAC · FINAL APPROACH · GO AROUND · 141/74/242"
+  },
+  {
+    "name": "3-turnaround.jpg",
+    "query": "?shot=turnaround",
+    "eye": 192,
+    "scene": "TURNAROUND · CHUTU'S SHED · PICK 1 OF 3"
+  },
+  {
+    "name": "4-debrief.jpg",
+    "query": "?shot=debrief",
+    "eye": 0,
+    "scene": "DEBRIEF · GREASER · RECORDER S250304"
+  }
+]
