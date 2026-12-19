@@ -1,16 +1,21 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// SQUALL LINE: the entry program. It hands the game in and nothing else: the game is this
+// directory's game/ folder, plain static files a desktop browser loads offline (game/index.html and
+// its ES modules, no library, no network request), and this program copies game/ and screenshots/
+// from beside itself to /output and writes /output/dossier.json, the summary the judge reads, with
+// the vendored make.fun library.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// The entry is checked before it leaves the machine: the copy is refused (exit 1) when a path is
+// too long, a directory holds too many entries, a screenshot is not a whole PNG or JPEG of the
+// size the gate takes, or the text the judge reads is over its cap. The same refusals the site's
+// scorer would give are printed here first, one line each, so a local run is where they are read.
+//
+// Serve it locally with `node serve.ts --port 8080`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+//
+// The game itself: SQUALL LINE, nine sorties through Ha Long Bay before Typhoon No. 9, played with
+// W/S throttle, A/D bank, R/F pitch, SPACE flare, C camera, G gear, L lights, B bingo, M chart and
+// P pause. Its modules live under game/src/, one job each; game/src/world.js steps the campaign.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
