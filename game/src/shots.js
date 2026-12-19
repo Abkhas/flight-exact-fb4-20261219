@@ -134,7 +134,6 @@ function cover(world) {
   // Karst framing the final approach, so the cover shows the bay and not open water.
   world.bay.islands.push(
     { x: 150, z: 430, radius: 185, height: 205, tint: 0.6, profile: [0.82, 1.08, 0.9, 1.04, 0.86, 1.02, 0.92], tower: false, caves: 1 },
-    { x: 1080, z: 520, radius: 175, height: 190, tint: 0.45, profile: [0.9, 1.0, 0.85, 1.12, 0.9, 1.0, 0.95], tower: false, caves: 0 },
     { x: -420, z: -260, radius: 150, height: 165, tint: 0.55, profile: [0.85, 1.05, 0.9, 1.0, 0.95, 1.1, 0.88], tower: false, caves: 2 },
   );
   world.bingo.called = true;

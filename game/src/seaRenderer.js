@@ -7,8 +7,8 @@ import { FIELD } from './config.js';
 import { clamp, distance2d, horizonY, mix3, mixHex, project } from './math3d.js';
 import { waterHeight } from './seaState.js';
 
-const ROCK_DARK = '#2f3a33';
-const ROCK_LIGHT = '#4c5545';
+const ROCK_DARK = '#333c34';
+const ROCK_LIGHT = '#565a48';
 
 function sunPoint(camera, sun) {
   const az = (sun.azimuth * Math.PI) / 180;
@@ -240,8 +240,11 @@ function drawIslands(ctx, world, camera, sunset, visibility) {
       const b = slices[(i + 1) % slices.length];
       const facing = Math.cos(a.angle - sunAz);
       const shade = 0.5 + 0.5 * clamp(facing, 0, 1);
-      const colour = mix3(baseRock, sunset ? '#e8a070' : '#d8e0d2', 0.05 + shade * 0.55, world.front.fog, fog);
-      ctx.fillStyle = colour;
+      const colour = mix3(baseRock, sunset ? '#e8a070' : '#d8e0d2', 0.03 + shade * 0.34, world.front.fog, fog);
+      const face = ctx.createLinearGradient(0, Math.min(a.t.y, b.t.y), 0, Math.max(a.b.y, b.b.y));
+      face.addColorStop(0, colour);
+      face.addColorStop(1, mix3(baseRock, sunset ? '#4a2a2a' : '#10161a', 0.55, world.front.fog, fog));
+      ctx.fillStyle = face;
       ctx.beginPath();
       ctx.moveTo(a.b.x, a.b.y);
       ctx.lineTo(b.b.x, b.b.y);
@@ -261,13 +264,13 @@ function drawIslands(ctx, world, camera, sunset, visibility) {
     const topY = Math.min(...slices.map((slice) => slice.t.y));
     const bottomY = Math.max(...slices.map((slice) => slice.b.y));
     const light = ctx.createLinearGradient(0, topY, 0, bottomY);
-    light.addColorStop(0, sunset ? 'rgba(255,180,120,0.3)' : 'rgba(230,240,225,0.24)');
+    light.addColorStop(0, sunset ? 'rgba(255,180,120,0.16)' : 'rgba(230,240,225,0.18)');
     light.addColorStop(0.25, 'rgba(0,0,0,0)');
     light.addColorStop(1, 'rgba(10,12,10,0.32)');
     ctx.fillStyle = light;
     ctx.fillRect(0, topY - 4, FIELD.width, bottomY - topY + 8);
     const scrub = ctx.createLinearGradient(0, topY, 0, topY + (bottomY - topY) * 0.3);
-    scrub.addColorStop(0, 'rgba(64,92,62,0.55)');
+    scrub.addColorStop(0, 'rgba(52,80,54,0.72)');
     scrub.addColorStop(1, 'rgba(64,92,62,0)');
     ctx.fillStyle = scrub;
     ctx.fillRect(0, topY, FIELD.width, (bottomY - topY) * 0.3);
